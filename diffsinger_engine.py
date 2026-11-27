@@ -40,7 +40,7 @@ VIBRATO_HZ = 5.5
 
 PROJECT_DIR = Path(__file__).resolve().parent
 DEFAULT_MODEL_DIR = PROJECT_DIR / "models" / "tiger" / "TIGER_DS_v106_PACK" / "Voice Library" / "TIGER_DS_v106"
-PHRASE_CACHE_DIR = PROJECT_DIR / "cache" / "phrases"
+PHRASE_CACHE_DIR = Path(os.environ.get("SHIRA_DATA_DIR") or PROJECT_DIR) / "cache" / "phrases"
 PHRASE_CACHE_MAX_BYTES = 300 * 1024 * 1024
 PHRASE_CACHE_MAX_FILES = 600
 PHRASE_CACHE_VERSION = 1         # להעלות בכל שינוי בצינור הסינתזה כדי לפסול מטמון ישן

@@ -8,6 +8,7 @@ from __future__ import annotations
 import importlib.util
 import math
 import mimetypes
+import os
 import re
 import shutil
 import socket
@@ -34,10 +35,12 @@ if __name__ == "__main__":
     sys.modules.setdefault("server", sys.modules[__name__])
 
 HERE = Path(__file__).resolve().parent
-OUT_DIR = HERE / "out"
+# בגרסה המותקנת קבצי המשתמש נשמרים מחוץ לתיקיית התוכנה (SHIRA_DATA_DIR)
+DATA_DIR = Path(os.environ.get("SHIRA_DATA_DIR") or HERE)
+OUT_DIR = DATA_DIR / "out"
 STATIC_DIR = HERE / "static"
 MALE_MODEL_DIR = HERE / "models" / "tiger" / "TIGER_DS_v106_PACK" / "Voice Library" / "TIGER_DS_v106"
-OUT_DIR.mkdir(exist_ok=True)
+OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 PORT = 8765
 URL = f"http://127.0.0.1:{PORT}"
@@ -402,7 +405,7 @@ def api_nakdan():
     genre = choice(payload, "genre", GENRES, "rabbinic")
     split_syllables = bool_field(payload, "splitSyllables")
     try:
-        vocalized = nakdan.vocalize_text(text, HERE, genre=genre, split_syllables=split_syllables)
+        vocalized = nakdan.vocalize_text(text, DATA_DIR, genre=genre, split_syllables=split_syllables)
     except Exception as exc:  # noqa: BLE001
         app.logger.warning("nakdan failed: %s: %s", type(exc).__name__, exc)
         raise ApiError("הניקוד נכשל. בדקו את החיבור לאינטרנט ונסו שוב.", 502) from exc
@@ -416,7 +419,7 @@ def api_nakdan_words():
     text = text_field(payload, "text", "אין טקסט לניקוד")
     genre = choice(payload, "genre", GENRES, "rabbinic")
     try:
-        result = nakdan.vocalize_words(text, HERE, genre=genre)
+        result = nakdan.vocalize_words(text, DATA_DIR, genre=genre)
     except Exception as exc:  # noqa: BLE001
         app.logger.warning("nakdan failed: %s: %s", type(exc).__name__, exc)
         raise ApiError("הניקוד נכשל. בדקו את החיבור לאינטרנט ונסו שוב.", 502) from exc
@@ -426,7 +429,7 @@ def api_nakdan_words():
 @app.get("/api/dictionary")
 def api_dictionary_get():
     """מחזיר את המילון האישי."""
-    return jsonify(words=nakdan.load_user_dictionary(HERE))
+    return jsonify(words=nakdan.load_user_dictionary(DATA_DIR))
 
 
 @app.post("/api/dictionary")
@@ -444,7 +447,7 @@ def api_dictionary_post():
     if vocalized and not re.search("[א-ת]", vocalized):
         raise ApiError("הניקוד חייב להכיל אותיות בעברית")
     try:
-        nakdan.save_user_word(HERE, plain, vocalized)
+        nakdan.save_user_word(DATA_DIR, plain, vocalized)
     except ValueError as exc:
         raise ApiError(str(exc)) from exc
     except RuntimeError as exc:
