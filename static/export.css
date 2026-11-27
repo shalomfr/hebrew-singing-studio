@@ -1,0 +1,20 @@
+/* חלונות הייצוא והספרייה */
+dialog.ex{width:min(680px,94vw);max-height:90vh;padding:16px}
+dialog.ex.wide{width:min(960px,96vw);max-width:96vw}
+.ex h2{margin:0 0 10px;font-size:17px}
+.ex .ex-fields{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
+.ex input[type=text]{min-width:200px}
+.ex .ex-tabs{display:flex;gap:6px;margin-bottom:10px}
+.ex .ex-tabs button{flex:1;font-weight:700}
+.ex .ex-tabs button.on{background:var(--txt);border-color:var(--txt);color:#000}
+.ex-list{display:flex;flex-direction:column;gap:6px;max-height:46vh;overflow-y:auto;margin-top:8px}
+.ex-item{display:flex;gap:10px;align-items:center;background:var(--raise);border-radius:10px;padding:6px 10px}
+.ex-item button{background:var(--hover)}
+.ex-item button.primary{background:var(--txt);color:#000}
+.ex-item .ex-info{flex:1;min-width:0}
+.ex-item b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ex-item small{display:block;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ex-foot{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;align-items:center;margin-top:12px}
+.ex-msg{color:var(--acc2);font-size:12px;min-height:18px;margin-top:6px}
+.ex iframe{width:100%;height:56vh;background:#fff;border:1px solid var(--line);border-radius:8px}
+.ex video{width:100%;margin-top:8px;border-radius:8px}

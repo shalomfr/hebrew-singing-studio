@@ -1,0 +1,37 @@
+/* כלי העריכה (edit.js) */
+.ed-tools{margin-top:0;gap:4px}
+.ed-tools>button{padding:2px 9px}
+.ed-menu{position:relative;margin:0}
+.ed-menu>summary{list-style:none;background:var(--raise);border:1px solid var(--line);border-radius:99px;padding:2px 11px;color:var(--txt);font-size:12px}
+.ed-items{position:absolute;z-index:60;top:calc(100% + 4px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(520px,90vw);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 10px 10px;box-shadow:0 10px 30px rgba(0,0,0,.55)}
+@media (max-width:700px){.ed-items{position:fixed;top:auto;bottom:90px;left:8px;right:8px;transform:none;width:auto;max-width:none;max-height:60vh;overflow:auto}}
+
+body[data-edit-tool="range"] #content{cursor:col-resize}
+body[data-edit-tool="draw"] #content,body[data-edit-tool="line"] #content{cursor:crosshair}
+body[data-edit-tool="split"] #content,body[data-edit-tool="glue"] #content,body[data-edit-tool="mute"] #content{cursor:pointer}
+body[data-edit-tool="erase"] #content{cursor:not-allowed}
+body[data-edit-tool="zoom"] #content{cursor:zoom-in}
+body[data-edit-tool="trim"] #content{cursor:ew-resize}
+body:not([data-edit-tool="arrow"]) #brickTools{display:none !important}
+
+#ctrlRow{direction:ltr;display:flex;margin-top:4px;border-radius:8px;background:#0b0b0d;flex:none;overflow:hidden}
+#ctrlSide{flex:none;display:flex;flex-direction:column;gap:4px;padding:3px;direction:rtl;align-items:flex-start}
+#ctrlRow.open #ctrlSide{width:46px}
+#ctrlSide select,#ctrlSide button{font-size:12px;padding:2px 4px;max-width:100%}
+#ctrlRow.open #ctrlSide select{width:40px}
+#ctrlBox{flex:1;min-width:0;overflow:hidden}
+#ctrlLane{display:block;cursor:crosshair;user-select:none}
+
+#editCtx{position:fixed;z-index:70;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;display:flex;flex-direction:column;min-width:180px;max-height:calc(100vh - 8px);overflow:auto;box-shadow:0 12px 36px rgba(0,0,0,.6)}
+#editCtx button{border:0;background:none;text-align:start;padding:4px 10px;border-radius:6px}
+#editCtx button:hover:not(:disabled){background:var(--hover)}
+#editCtx hr{border:0;border-top:1px solid var(--line);margin:3px 0;width:100%}
+
+#editKeys .ek-list{max-height:55vh;overflow:auto}
+#editKeys .ek-row{display:grid;grid-template-columns:minmax(0,1fr) 130px auto auto;gap:8px;align-items:center;padding:3px 0;border-bottom:1px solid var(--line)}
+#editKeys .ek-row kbd{direction:ltr;text-align:center}
+#editKeys .ek-row button{font-size:13px;padding:2px 8px}
+.ed-tools{margin:0}
+.ed-menu>summary{border-color:transparent}
+.ed-items button{background:var(--hover)}
+#editCtx{background:var(--raise);border-color:var(--hover)}

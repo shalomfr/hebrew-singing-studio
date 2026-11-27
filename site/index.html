@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>כלי שירה: כותבים מילים בעברית ושומעים אותן מושרות</title>
+<meta name="description" content="תוכנת Windows חינמית לשימוש לא מסחרי: עריכת מנגינה, ניקוד, הגייה ספרדית, ליטאית וחסידית, ושירה שנוצרת במחשב שלכם.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;800&family=Frank+Ruhl+Libre:wght@700;900&display=swap">
+<style>
+:root{--bg:#0a0a0c;--panel:#141418;--rule:#26262c;--text:#f7f4ef;--soft:#a19ea6;--orange:#ff8a3d;--pink:#ff3d8b;--hot:linear-gradient(95deg,var(--orange),var(--pink))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Assistant","Segoe UI",Arial,sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:0 22px}
+a{color:var(--text)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+header.wrap{display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px;gap:12px}
+header.wrap b{font-size:22px;font-weight:800}
+header.wrap a{color:var(--soft);text-decoration:none}
+h1{font-size:clamp(34px,6vw,62px);line-height:1.12;font-weight:800;margin:36px 0 14px;max-width:16ch}
+.lead{font-size:20px;color:var(--soft);max-width:56ch;margin:0 0 26px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;border:0;border-radius:99px;padding:14px 28px;font:800 17px "Assistant","Segoe UI",sans-serif;text-decoration:none;cursor:pointer;color:#fff;background:var(--panel)}
+.btn.main{background:var(--hot);color:#17060d}
+.btn:hover{filter:brightness(1.12)}
+.fine{font-size:14px;color:var(--soft);margin-top:12px}
+
+/* השיר עצמו: כל הברה בגובה הצליל שלה ונדלקת כשהיא מושרת */
+.stage{margin:48px 0 0;border-block:1px solid var(--rule);padding:18px 0 22px}
+.score{direction:ltr;display:flex;align-items:flex-end;gap:4px;height:230px}
+.syl{flex:var(--len) 1 0;min-width:0;direction:rtl;text-align:center;font:900 clamp(17px,3.6vw,38px)/1.5 "Frank Ruhl Libre",David,serif;color:#6d6a74;border-bottom:5px solid #33323a;transition:color .12s,border-color .12s;margin-bottom:calc(var(--h)*1px)}
+.syl.done{color:var(--text)}
+.syl.now{background:var(--hot);-webkit-background-clip:text;background-clip:text;color:transparent;border-image:var(--hot) 1}
+.player{display:flex;gap:14px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.player span{color:var(--soft);font-size:15px}
+
+section{padding-top:84px}
+h2{font-size:32px;line-height:1.2;margin:0 0 18px;font-weight:800}
+.shot{width:100%;height:auto;border-radius:16px;border:1px solid var(--rule);display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.row{border-top:1px solid var(--rule);padding:16px 0}
+.row h3{margin:0 0 4px;font-size:19px}
+.row p{margin:0;color:var(--soft)}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:right;padding:12px 10px;border-bottom:1px solid var(--rule)}
+th{color:var(--soft);font-weight:600}
+td.he{font:700 24px "Frank Ruhl Libre",David,serif}
+ol{padding-inline-start:22px;max-width:62ch}
+li{margin-bottom:10px}
+.note{background:var(--panel);border-radius:14px;padding:16px 20px;color:var(--soft);max-width:70ch}
+footer.wrap{margin-top:90px;border-top:1px solid var(--rule);padding:26px 0 40px;color:var(--soft);font-size:14px}
+@media(max-width:700px){.two{grid-template-columns:1fr}.score{height:190px;gap:2px}.syl{margin-bottom:calc(var(--h)*.7px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.syl{transition:none}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <b>כלי שירה</b>
+  <a href="https://github.com/shalomfr/hebrew-singing-studio">הקוד ב-GitHub</a>
+</header>
+
+<main class="wrap">
+  <h1>כותבים מילים. שומעים אותן מושרות.</h1>
+  <p class="lead">תוכנת Windows לעבודה על שירה בעברית: מנקדים, משבצים הברות על מנגינה, בוחרים הגייה, והמחשב שלכם שר.</p>
+  <div class="cta">
+    <a class="btn main" href="https://github.com/shalomfr/hebrew-singing-studio/releases/latest">להוריד ל-Windows</a>
+    <a class="btn" href="#install">איך מתקינים</a>
+  </div>
+  <div class="fine">חינם לשימוש לא מסחרי בלבד.</div>
+
+  <div class="stage">
+    <div class="score" id="score" aria-label="שלום עליכם, הברה אחר הברה"></div>
+    <div class="player">
+      <button class="btn main" id="play" type="button">להשמיע</button>
+      <span>זו שירה שהתוכנה יצרה, בהגייה חסידית, ללא עריכה נוספת.</span>
+    </div>
+    <audio id="song" src="demo.mp3" preload="metadata"></audio>
+  </div>
+
+  <section>
+    <h2>כך זה נראה</h2>
+    <img class="shot" src="screen.png" width="1440" height="860" alt="מסך התוכנה: תפריט צד, פאנל מילים ואזור תווים עם הברות מנוקדות">
+  </section>
+
+  <section>
+    <h2>מה אפשר לעשות</h2>
+    <div class="two">
+      <div class="row"><h3>ניקוד עם בחירה</h3><p>ניקוד אוטומטי של דיקטה עם כל האפשרויות לכל מילה, מקלדת אותיות וניקוד ומילון אישי.</p></div>
+      <div class="row"><h3>הברות על תווים</h3><p>פיצול, איחוד, מליזמה ותיקון הגייה של הברה בודדת.</p></div>
+      <div class="row"><h3>עריכת מנגינה</h3><p>כלי בחירה, חיתוך והדבקה, קוונטיזציה, סולמות, מטרונום ולולאה.</p></div>
+      <div class="row"><h3>הזנה בכל דרך</h3><p>עכבר, מקלדת המחשב, מקלדת MIDI, שירה למיקרופון או קובץ MIDI.</p></div>
+      <div class="row"><h3>קולות וליווי</h3><p>כמה קולות, הרמוניה, ליווי ומיקס.</p></div>
+      <div class="row"><h3>ייצוא</h3><p>קובץ שמע, MIDI, תווים להדפסה, MusicXML וסרטון קריוקי.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>שלוש הגיות</h2>
+    <table>
+      <tr><th>כתוב</th><th>ספרדית</th><th>ליטאית</th><th>חסידית</th></tr>
+      <tr><td class="he">שָׁלוֹם</td><td>שַׁלוֹם</td><td>שׁוֹלֵיים</td><td>שׁוּלוֹיים</td></tr>
+      <tr><td class="he">שַׁבָּת</td><td>שַׁבַּט</td><td>שַׁבּוֹס</td><td>שַׁבּוֹס</td></tr>
+    </table>
+  </section>
+
+  <section id="install">
+    <h2>התקנה</h2>
+    <ol>
+      <li>לוחצים על "להוריד ל-Windows" ומורידים את קובץ ההתקנה מהגרסה האחרונה.</li>
+      <li>מפעילים אותו. אם Windows מציג אזהרה על מפרסם לא מוכר, לוחצים "מידע נוסף" ואז "הפעל בכל זאת". הקובץ אינו חתום בתעודה מסחרית.</li>
+      <li>פותחים את "כלי שירה" מתפריט ההתחלה. אין צורך להתקין שום דבר נוסף.</li>
+    </ol>
+    <p class="note">ההקלטה שלכם והשירים נשארים במחשב. אינטרנט נדרש לניקוד בלבד. הזמר לא אומן על עברית, ולכן ההגייה מורכבת מצלילים של שפות אחרות וייתכן מבטא.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  קול הזמר: TIGER מאת tigermeat/neutrogic, לשימוש לא מסחרי בלבד. הניקוד: Dicta. הרישיונות המלאים מצורפים לתוכנה.
+</footer>
+
+<script>
+const phrases = [
+ [['שָׁ',62,1],['לוֹם',69,1.5],['עֲ',67,.5],['לֵי',65,1],['כֶם',64,2]],
+ [['מַל',65,1],['אֲ',67,.5],['כֵי',69,1.5],['הַ',70,.5],['שָּׁ',69,1],['רֵת',67,2]],
+ [['מַל',69,1],['אֲ',70,.5],['כֵי',72,1.5],['עֶל',74,1.5],['יוֹן',69,2]],
+ [['מִ',72,.5],['מֶּ',72,.5],['לֶךְ',70,1],['מַל',69,1],['כֵי',67,.5],['הַ',65,.5],['מְּ',67,.5],['לָ',69,1],['כִים',67,2]],
+ [['הַ',65,.5],['קָּ',67,1],['דוֹשׁ',69,1.5],['בָּ',67,.5],['רוּךְ',64,1.5],['הוּא',62,3]]
+];
+const SEC = 60 / 84;
+let beat = 0;
+const timed = phrases.map(p => {
+  const list = p.map(([text, pitch, len]) => { const n = {text, pitch, len, from: beat * SEC, to: (beat + len) * SEC}; beat += len; return n; });
+  beat = Math.ceil(beat + 1);
+  return list;
+});
+const song = document.getElementById('song'), button = document.getElementById('play'), score = document.getElementById('score');
+let shown = -1, els = [];
+function show(i) {
+  if (i === shown) return;
+  shown = i;
+  els = timed[i].map(n => {
+    const el = document.createElement('div');
+    el.className = 'syl'; el.textContent = n.text;
+    el.style.setProperty('--len', n.len); el.style.setProperty('--h', (n.pitch - 62) * 11);
+    return el;
+  });
+  score.replaceChildren(...els);
+}
+function paint() {
+  const t = song.currentTime;
+  let i = timed.findIndex(p => t < p[p.length - 1].to + .2);
+  show(i < 0 ? timed.length - 1 : i);
+  timed[shown].forEach((n, k) => {
+    els[k].classList.toggle('now', !song.paused && t >= n.from && t < n.to);
+    els[k].classList.toggle('done', song.paused ? true : t >= n.to);
+  });
+  if (!song.paused) requestAnimationFrame(paint);
+}
+button.onclick = () => song.paused ? song.play() : song.pause();
+song.onplay = () => { button.textContent = 'לעצור'; paint(); };
+song.onpause = () => { button.textContent = 'להשמיע'; paint(); };
+song.onended = () => { song.currentTime = 0; paint(); };
+show(0); paint();
+</script>
+</body>
+</html>

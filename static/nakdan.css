@@ -1,0 +1,92 @@
+/* עיצוב הנקדן החכם — משתמש במשתני הצבע של כלי-שירה.html */
+.nk-panel, .nk-pop { direction: rtl; }
+.nk-panel { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.nk-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.nk-note, .nk-status { color: var(--mut, #8b90a0); font-size: 13px; }
+.nk-status:empty, .nk-note:empty, .nk-warn:empty, .nk-chips:empty, .nk-editor:empty { display: none; }
+.nk-status.error { color: #ff7b8a; }
+.nk-warn { color: var(--acc2, #ffb454); font-size: 13px; }
+.nk-ph { font: 13px Consolas, monospace; color: var(--mut, #8b90a0); unicode-bidi: isolate; }
+
+/* תגי מילים */
+.nk-chips { display: flex; flex-direction: column; gap: 6px; max-height: 260px; overflow-y: auto; }
+.nk-line { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.nk-panel button.nk-chip { font-size: 18px; line-height: 1.7; padding: 0 8px; border-radius: 7px; }
+.nk-panel button.nk-chip.ambiguous { border-color: var(--acc2, #ffb454); background: rgba(255,138,61,.2); }
+.nk-panel button.nk-chip.protected { border-color: #ffb36b; border-style: solid; background: rgba(255,179,107,.10); }
+.nk-panel button.nk-chip.dict { text-decoration: underline dotted #ffb36b; text-underline-offset: 6px; }
+.nk-panel button.nk-chip.on { outline: 2px solid var(--acc, #ff8a3d); outline-offset: 1px; }
+.nk-lit { color: var(--mut, #8b90a0); }
+
+/* עורך המילה */
+.nk-editor { border: 1px solid var(--line, #2c303c); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.nk-current { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; }
+.nk-current b { font-size: 24px; font-weight: 600; }
+.nk-options { display: flex; flex-wrap: wrap; gap: 6px; }
+.nk-panel button.nk-option { display: flex; flex-direction: column; align-items: center; min-width: 90px; }
+.nk-option b { font-size: 21px; font-weight: 500; }
+.nk-panel button.nk-option.on { border-color: var(--acc, #ff8a3d); background: rgba(255,138,61,.18); }
+
+/* מקלדת ניקוד */
+.nk-kb { display: flex; flex-direction: column; gap: 6px; user-select: none; }
+.nk-letters { display: flex; flex-wrap: wrap; gap: 4px; }
+.nk-letters:empty { display: none; }
+.nk-kb button.nk-letter { font-size: 23px; line-height: 1.5; min-width: 34px; padding: 0 6px; border-radius: 8px; }
+.nk-kb button.nk-letter.on { background: var(--acc, #ff8a3d); border-color: var(--acc, #ff8a3d); color: #fff; }
+.nk-preview { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.nk-preview:empty { display: none; }
+.nk-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 4px; }
+.nk-kb button.nk-key { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2px 3px; min-height: 54px; border-radius: 8px; }
+.nk-key b { font-size: 24px; font-weight: 500; line-height: 1.4; }
+.nk-key small { font: 12px Consolas, monospace; color: var(--acc2, #ffb454); unicode-bidi: isolate; }
+.nk-key i { font-style: normal; font-size: 11px; color: var(--mut, #8b90a0); }
+.nk-kb button.nk-key.on { border-color: var(--acc, #ff8a3d); background: rgba(255,138,61,.22); }
+.nk-kb button:disabled { opacity: .35; cursor: default; }
+
+/* מילון אישי */
+.nk-dict summary { cursor: pointer; }
+.nk-dict > div { margin-top: 8px; }
+.nk-dict input[type=text] { background: var(--panel); color: var(--txt, #e8eaf0); border: 1px solid var(--line, #2c303c);
+  border-radius: 6px; padding: 5px 8px; font: 19px var(--font); }
+.nk-dictlist { max-height: 220px; overflow-y: auto; }
+.nk-entry { display: grid; grid-template-columns: 1fr 1fr auto auto auto; gap: 8px; align-items: center; padding: 3px 0; border-bottom: 1px solid var(--line, #2c303c); }
+.nk-entry b { font-size: 19px; font-weight: 500; }
+.nk-entry button { padding: 2px 8px; }
+
+/* מילים עם עשרות אפשרויות: גלילה */
+.nk-options { max-height: 190px; overflow-y: auto; }
+
+/* בדיקה אחת-אחת, הברות ותיקון צליל */
+.nk-review { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-bottom: 1px solid var(--line, #2c303c); padding-bottom: 8px; }
+.nk-syls:empty { display: none; }
+.nk-sylrow { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.nk-syl { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; border: 2px solid var(--line, #2c303c); border-radius: 10px; padding: 3px 6px; background: var(--hover); }
+.nk-syl.on { border-color: var(--acc2, #ffb454); }
+.nk-syltext { display: inline-flex; align-items: center; gap: 2px; }
+.nk-syltext b { font-size: 24px; font-weight: 600; line-height: 1.5; }
+.nk-syl button.nk-cut { border: 1px dashed var(--dim); background: none; color: var(--mut, #8b90a0); font-size: 11px; padding: 2px 3px; }
+.nk-sylacts { display: inline-flex; gap: 3px; }
+.nk-sylacts button { font-size: 12px; padding: 1px 6px; }
+button.nk-merge { border-radius: 50%; width: 30px; height: 30px; padding: 0; font-weight: 700; }
+
+/* עורך הצלילים (כרטיס הלבנה ושלב המילים) */
+.pr-box { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.pr-box:empty, .pr-walk:empty { display: none; }
+.pr-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.pr-box details { margin: 0; }
+.pr-box button.pr-sound { font-size: 22px; min-width: 40px; padding: 0 8px; line-height: 1.6; }
+.pr-box button.pr-sound.on { border-color: var(--acc2, #ffb454); background: #3a3320; }
+.pr-walk { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+/* בתוך תיבת המילים */
+.nk-panel { margin-top: 6px; }
+.nk-panel > .nk-row:first-child { justify-content: center; }
+#wordsBox .nk-panel > .nk-row:first-child > button.primary { background: var(--panel); border-color: var(--hover); color: var(--txt); }
+#wordsBox .nk-panel > .nk-row:first-child > button.primary:hover { border-color: var(--acc); }
+.nk-chips { max-height: 190px; }
+.nk-editor { background: var(--panel); border-color: var(--hover); border-radius: 10px; padding: 8px; }
+.nk-dict { margin: 0; }
+.nk-dict summary { font-size: 12px; }
+.nk-dict input[type=text] { width: 100%; font-size: 17px; }
+.nk-entry { grid-template-columns: 1fr 1fr auto; row-gap: 2px; }
+.nk-entry b { font-size: 17px; }

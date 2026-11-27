@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כלי שירה</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/nakdan.css">
+<link rel="stylesheet" href="static/edit.css">
+<link rel="stylesheet" href="static/export.css">
+</head>
+<body data-step="1">
+<svg id="sprite" aria-hidden="true">
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></symbol>
+ <symbol id="i-make" viewBox="0 0 24 24"><path d="M9 18V6l8-2v8M9 18a3 3 0 11-3-3 3 3 0 013 3zM19 15v6M16 18h6"/></symbol>
+ <symbol id="i-lib" viewBox="0 0 24 24"><path d="M5 4v16M10 4v16M14 5l5 15"/></symbol>
+ <symbol id="i-voice" viewBox="0 0 24 24"><path d="M12 3a3 3 0 013 3v5a3 3 0 01-6 0V6a3 3 0 013-3zM6 11a6 6 0 0012 0M12 17v4"/></symbol>
+ <symbol id="i-mix" viewBox="0 0 24 24"><path d="M5 4v16M12 4v16M19 4v16M3 9h4M10 15h4M17 7h4"/></symbol>
+ <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 115 0c0 2-2.5 2-2.5 4M12 17h.01"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+ <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+ <symbol id="i-big" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></symbol>
+ <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3v4M17 5h4"/></symbol>
+ <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a6 6 0 010 12h-3"/></symbol>
+ <symbol id="i-redo" viewBox="0 0 24 24"><path d="M16 5l4 4-4 4M20 9H10a6 6 0 000 12h3"/></symbol>
+ <symbol id="i-metro" viewBox="0 0 24 24"><path d="M8 3h8l3 18H5zM12 15l6-9"/></symbol>
+ <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></symbol>
+ <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M5 14v6h14v-6"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></symbol>
+ <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></symbol>
+ <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5v14M19 5L9 12l10 7z"/></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z"/></symbol>
+ <symbol id="i-start" viewBox="0 0 24 24"><path d="M5 5v14M13 6l-6 6 6 6M20 6l-6 6 6 6"/></symbol>
+ <symbol id="i-loop" viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M4 11V9a3 3 0 013-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 01-3 3H4"/></symbol>
+ <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 9a4 4 0 010 6"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+ <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 8h10M18 8h2M4 16h2M10 16h10M16 6v4M8 14v4"/></symbol>
+</svg>
+
+<div class="shell" id="shell">
+
+<nav class="panel nav" aria-label="תפריט">
+  <div class="logo">כלי שירה</div>
+  <button type="button" id="navHome" data-help="מתחילים שיר חדש מתבנית"><svg aria-hidden="true"><use href="#i-home"/></svg><span>בית</span></button>
+  <button type="button" id="navMake" class="on" data-help="המילים והתווים של השיר"><svg aria-hidden="true"><use href="#i-make"/></svg><span>יצירה</span></button>
+  <button type="button" id="navLib" data-help="שירים שמורים, תבניות וגרסאות קודמות"><svg aria-hidden="true"><use href="#i-lib"/></svg><span>השירים שלי</span></button>
+  <button type="button" id="navVoices" data-help="קול שני, מקהלה וכלי מלווה"><svg aria-hidden="true"><use href="#i-voice"/></svg><span>קולות וליווי</span></button>
+  <div class="nav-studio" data-toolbar="nav"></div>
+  <button type="button" id="btnHelp" class="push" data-help="קיצורים והדרכה"><svg aria-hidden="true"><use href="#i-help"/></svg><span>עזרה</span></button>
+  <button type="button" id="navSave" class="outline" data-help="שומר את השיר לקובץ שאפשר לטעון אחר כך">לשמור פרויקט</button>
+</nav>
+
+<section class="panel compose" id="compose" aria-label="פאנל יצירה">
+  <div class="tabs" role="tablist" aria-label="שלבים">
+    <button type="button" role="tab" data-step-tab="1" data-help="כותבים או מדביקים את המילים">מילים</button>
+    <button type="button" role="tab" data-step-tab="2" data-help="התו הנבחר, הקלטה ונגינה">מנגינה</button>
+    <button type="button" role="tab" data-step-tab="3" data-help="בוחרים מי שר ומורידים קבצים">קול</button>
+    <button type="button" role="tab" data-step-tab="4" data-help="קול שני, מקהלה וכלי מלווה">ליווי</button>
+    <button type="button" id="cardClose" aria-label="לסגור את הכרטיס"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="cbody" id="composeBody">
+    <div class="row toprow">
+      <div class="seg" role="group" aria-label="כמה כלים להציג">
+        <button type="button" id="btnSimple" data-help="רק מה שצריך כדי ליצור שיר">פשוט</button>
+        <button type="button" id="btnAdvanced" data-help="כל הכלים המקצועיים. נשאר עד שחוזרים לפשוט">מתקדם</button>
+      </div>
+      <span class="grow"></span>
+      <label data-help="איך מבטאים: ספרדית, ליטאית או חסידית. משפיע על כל השיר"><span class="sr">סוג הברה</span>
+        <select id="havara">
+          <option value="sefaradi" selected>ספרדית</option>
+          <option value="litai">ליטאית</option>
+          <option value="chasidi">חסידית</option>
+        </select>
+      </label>
+      <label id="holamWrap" hidden>חולם
+        <select id="holamLita">
+          <option value="ey" selected>ey (אֵיי)</option>
+          <option value="oy">oy (אוֹי)</option>
+        </select>
+      </label>
+    </div>
+
+    <section id="step1" class="stepview" data-steps="1">
+      <div class="adds">
+        <button type="button" id="addRec" data-help="שרים או מזמזמים, והמחשב הופך את זה לתווים"><svg aria-hidden="true"><use href="#i-plus"/></svg><span>הקלטה</span></button>
+        <button type="button" id="addAudio" data-help="קובץ הקלטה של קול יחיד הופך לתווים"><svg aria-hidden="true"><use href="#i-plus"/></svg><span>קובץ קול</span></button>
+        <button type="button" id="addMidi" data-help="טוען מנגינה מקובץ MIDI"><svg aria-hidden="true"><use href="#i-plus"/></svg><span>MIDI</span></button>
+      </div>
+      <div class="box" id="wordsBox">
+        <header>
+          <span>המילים</span>
+          <button type="button" id="wordsBig" aria-label="להגדיל את תיבת המילים" aria-pressed="false" data-help="להגדיל את תיבת המילים"><svg aria-hidden="true"><use href="#i-big"/></svg></button>
+          <button type="button" id="wordsDict" aria-label="המילון שלי" data-help="המילון שלי: איך מנקדים מילים מסוימות"><svg aria-hidden="true"><use href="#i-lib"/></svg></button>
+          <button type="button" id="wordsSave" aria-label="לשמור את השיר בספרייה" data-help="לשמור את השיר בספרייה"><svg aria-hidden="true"><use href="#i-save"/></svg></button>
+          <button type="button" id="wordsClear" aria-label="לנקות את תיבת המילים" data-help="לנקות את תיבת המילים"><svg aria-hidden="true"><use href="#i-trash"/></svg></button>
+        </header>
+        <textarea id="bulk" placeholder="כתבו או הדביקו כאן את המילים. אפשר בלי ניקוד"></textarea>
+        <div id="nakdanPanel"></div>
+        <button type="button" id="btnMake" class="wide" data-help="מנקד, מחלק להברות ויוצר תו לכל הברה">לשים את המילים על התווים</button>
+      </div>
+      <div class="box">
+        <header><span>סגנון קול</span></header>
+        <div class="chips" id="voiceChips"></div>
+      </div>
+      <details class="box" id="kbBox">
+        <summary>מקלדת אותיות וניקוד</summary>
+        <div id="wordsKb" class="words-kb"></div>
+      </details>
+    <div class="adv box">
+      <div class="hint">רווח = מילה חדשה, מקף בתוך מילה (<kbd>שָׁ-לוֹם</kbd>) = פיצול להברות, מקף בודד <kbd>-</kbd> = המשך אותה הברה, שורה חדשה = משפט חדש.
+        אפשר גם לכתוב פונמות ישירות בסוגריים מרובעים כמו <kbd>[en/sh es/a]</kbd>.</div>
+      <div class="row">
+        <button type="button" id="btnBulk" title="פיזור בלי פיצול אוטומטי: ההברות לפי המקפים שבתיבה">פזר כמו שכתוב</button>
+        <button type="button" id="btnGrab">שלוף מילים מהתווים</button>
+        <label>ניקוד
+          <select id="nakdanGenre">
+            <option value="rabbinic" selected>תורני / פיוט</option>
+            <option value="modern">מודרני</option>
+          </select>
+        </label>
+        <button type="button" id="btnNakdanNotes">אׇ נקד תווים קיימים</button>
+        <label>הגיית ר׳
+          <select id="rStyle">
+            <option value="rolled" selected>טבעית נקייה (dx)</option>
+            <option value="guttural">ישראלית גרונית (rx)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+      <div data-panels="step1"></div>
+    </section>
+
+    <aside id="card" data-steps="2" aria-label="כרטיס התו">
+      <input id="lyricInput" type="text" dir="rtl" autocomplete="off" spellcheck="false" aria-label="ההברה של התו">
+    </aside>
+    <section id="step2" class="stepview" data-steps="2">
+      <div class="row" data-toolbar="melody"></div>
+      <div data-panels="step2"></div>
+    </section>
+
+    <section id="singSec" class="stepview" data-steps="3">
+      <div id="voiceCards" class="voices"></div>
+    <select id="dsSpeaker" hidden>
+      <option value="tiger_vinyl" selected>בוגר ועמוק (Vinyl)</option>
+      <option value="tiger_fresh">טבעי ונקי (Fresh)</option>
+      <option value="tiger_electric">עוצמתי (Electric)</option>
+      <option value="tiger_disco">רך / שקט (Disco)</option>
+      <option value="tiger_mystic">רך ואוורירי (Mystic)</option>
+      <option value="tiger_glam">חזק וזוהר (Glam)</option>
+      <option value="tiger_royal">גבוה / פלצט (Royal)</option>
+    </select>
+      <button type="button" id="btnSingSel" class="wide" data-help="שומעים רק את המשפט שבו התו הנבחר">לשמוע את המשפט הנבחר</button>
+      <h2>שמירה והורדה</h2>
+      <div class="row savebar" data-toolbar="save"></div>
+    <div class="adv box">
+      <div class="row">
+        <label>הבעה/ויברטו <input id="dsExpr" type="number" min="0" max="1.5" step="0.1" value="1.0"></label>
+        <label>אוקטבת מנחה
+          <select id="octaveShift">
+            <option value="auto" selected>אוטומטי לטווח גבר (מומלץ)</option>
+            <option value="0">0 (גובה התווים כמו שהוא)</option>
+            <option value="-12">-12 (אוקטבה למטה)</option>
+            <option value="12">+12 (אוקטבה למעלה)</option>
+          </select>
+        </label>
+        <label>איכות
+          <select id="dsSteps">
+            <option value="12">מהיר (12)</option>
+            <option value="25" selected>מאוזן ונקי (25)</option>
+            <option value="32">גבוה (32)</option>
+          </select>
+        </label>
+        <label title="כמה המודל האקוסטי מעדן את הצליל (0.1 עד 0.6, המרבי של המודל)">עומק <input id="dsDepth" type="number" min="0.1" max="0.6" step="0.05" value="0.6"></label>
+        <label title="צעדי חיזוי עקומת הגובה">צעדי גובה <input id="dsPitchSteps" type="number" min="1" max="50" step="1" value="12"></label>
+        <label title="מהירות הגיית העיצורים">מהירות הגייה <input id="dsVelocity" type="number" min="0.5" max="2" step="0.05" value="1.0"></label>
+        <label title="עובי הקול, 0 = טבעי">עובי קול <input id="dsGender" type="number" min="-4" max="4" step="0.5" value="0"></label>
+      </div>
+      <div id="phPrev" class="hint"></div>
+    </div>
+      <div data-panels="step3"></div>
+    </section>
+
+    <section id="step4" class="stepview" data-steps="4">
+      <div data-panels="step4"></div>
+    <details class="backing-fold">
+    <summary data-help="קובץ ליווי שהכנתם בעצמכם: מתנגן יחד עם השירה">קובץ ליווי משלי (לא חובה)</summary>
+    <div class="row">
+      <label>קובץ ליווי <input id="backIn" type="file" accept="audio/*"></label>
+      <label>עוצמה <input id="backVol" type="range" min="0" max="1" step="0.05" value="0.6"></label>
+      <label class="adv" title="באיזו שנייה בקובץ הליווי מתחילה התיבה הראשונה">תחילת השיר בליווי (שניות) <input id="backOff" type="number" step="0.05" value="0"></label>
+      <button type="button" id="btnBackClear" hidden>הסר ליווי</button>
+    </div>
+    </details>
+    </section>
+
+    <div data-panels="main"></div>
+  </div>
+  <div class="status-make">
+    <div id="renderWarn" class="warnbox" hidden></div>
+    <div id="prog" class="hint" role="status"></div>
+  </div>
+  <div class="foot">
+    <button type="button" id="footClear" class="round" aria-label="לנקות את כל התווים" data-help="מוחק את כל התווים (אפשר לבטל)"><svg aria-hidden="true"><use href="#i-trash"/></svg></button>
+    <button type="button" id="btnSing" class="create" data-help="המחשב שר את כל השיר. זה לוקח קצת זמן"><svg aria-hidden="true"><use href="#i-make"/></svg><span>ליצור שירה</span></button>
+  </div>
+</section>
+
+<main class="panel stage" id="stage" data-view="notes">
+  <div class="stage-head">
+    <button type="button" id="btnWide" aria-pressed="false" title="להגדיל את אזור העריכה (F)"><svg aria-hidden="true"><use href="#i-big"/></svg><span>מסך מלא לעריכה</span></button>
+    <div class="views" role="tablist" aria-label="מה מוצג">
+      <button type="button" role="tab" data-view="notes">התווים</button>
+      <button type="button" role="tab" data-view="versions">גרסאות<i id="verDot" hidden></i></button>
+    </div>
+    <span class="grow"></span>
+    <div class="headbar" data-toolbar="head"></div>
+    <button type="button" id="btnTools" aria-pressed="false" data-help="קצב, רשת, זום וכלי עריכה"><svg aria-hidden="true"><use href="#i-sliders"/></svg><span>כלי עריכה</span></button>
+  </div>
+
+  <div id="toolStrip" class="adv" hidden>
+    <div class="toolsbar" data-toolbar="tools">
+
+    <label data-order="10">קצב <input id="tempo" type="number" min="30" max="260" value="100"></label>
+    <label data-order="20">תיבות <input id="bars" type="number" min="1" max="2000" value="8"></label>
+    <label data-order="30">משקל
+      <select id="timeSig"><option>4/4</option><option>3/4</option><option>2/4</option><option>6/8</option></select>
+    </label>
+    <label data-order="40">רשת
+      <select id="snap">
+        <option value="1">רבע</option>
+        <option value="0.5" selected>שמינית</option>
+        <option value="0.25">שש-עשרית</option>
+      </select>
+    </label>
+    <label data-order="50">זום <input id="zoom" type="range" min="24" max="400" value="80"></label>
+    <label data-order="55" data-help="הזום מותאם לבד כך שגם לבנה קצרה קריאה"><input id="autoZoom" type="checkbox" checked>זום אוטומטי</label>
+    </div>
+    <div data-panels="tools"></div>
+  </div>
+
+  <div id="trayNote" class="warnbox" hidden>
+    <span id="trayNoteText"></span>
+    <button type="button" id="btnTrayBricks">ליצור להן תווים</button>
+  </div>
+
+  <div id="viewNotes">
+    <div id="workbench">
+      <div id="editorWrap">
+        <div id="editor">
+          <div id="keysCol"><canvas id="keys"></canvas></div>
+          <div id="scroller">
+            <div id="content">
+              <canvas id="grid"></canvas>
+              <div id="brickTools" role="toolbar" aria-label="פעולות לתו הנבחר">
+                <button type="button" id="toolPron" data-help="ניקוד, אותיות ואיך זה נשמע">ניקוד והגייה</button>
+                <button type="button" id="toolSplit" data-help="פיצול התו לשניים">לפצל</button>
+                <button type="button" id="toolDup" data-help="שכפול התו">להכפיל</button>
+                <button type="button" id="boxDel" data-help="מחיקת התו (Delete). אפשר לבטל">למחוק</button>
+              </div>
+            </div>
+          </div>
+        <div id="tray" class="adv">
+          <h3>הברות ממתינות</h3>
+          <div id="trayList"></div>
+          <button type="button" id="btnTrayClear" hidden>נקה</button>
+        </div>
+        </div>
+      <div id="laneRow" class="adv" data-help="שורת ההברות: גרירת קצה = הברה על כמה תווים, גרירת לבנה = הזזת ההברות, + = איחוד">
+        <div id="laneLabel">הברות</div>
+        <div id="laneWrap"><div id="lane"><div id="bricks"></div><div id="laneCursor"></div></div></div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="viewVersions" hidden>
+    <div id="outs"></div>
+    <p id="verEmpty" class="empty">עוד אין גרסאות. לחצו "ליצור שירה", וכל שירה שתיווצר תחכה כאן: להאזנה, לעריכה ולהורדה.</p>
+  </div>
+
+  <div class="stage-foot">
+    <div id="status" role="status"></div>
+    <div id="helpbar"><span id="helpText"></span></div>
+  </div>
+</main>
+</div>
+
+<footer class="player">
+  <div class="song">
+    <b id="songName">שיר חדש</b>
+    <span id="songSub"></span>
+    <div id="playerStatus"></div>
+  </div>
+  <div class="ctrl">
+    <div class="ctrl-btns" data-toolbar="player"></div>
+    <div class="seekrow">
+      <time id="timeNow">0:00</time>
+      <div id="seek" role="slider" tabindex="0" aria-label="מיקום בשיר" aria-valuemin="0" aria-valuenow="0"><i></i></div>
+      <time id="timeAll">0:00</time>
+    </div>
+  </div>
+  <div class="side" id="playerSide">
+    <a id="lastDownload" class="download" hidden><svg aria-hidden="true"><use href="#i-share"/></svg><span>להוריד</span></a>
+    <label class="volume" data-help="עוצמת ההשמעה"><svg aria-hidden="true"><use href="#i-vol"/></svg><input id="volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="עוצמה"></label>
+  </div>
+</footer>
+
+<div id="ghost"></div>
+<input id="fileIn" type="file" accept=".json,application/json" hidden>
+<input id="midiIn" type="file" accept=".mid,.midi,audio/midi" hidden>
+<input id="audioIn" type="file" accept="audio/*" hidden>
+<input id="melodyIn" type="file" accept="audio/*,.mid,.midi,audio/midi" hidden>
+
+<div id="tour" role="dialog" aria-live="polite" hidden>
+  <b id="tourTitle"></b>
+  <p id="tourText"></p>
+  <div class="row"><button type="button" id="tourNext" class="primary">הבא</button><button type="button" id="tourSkip">דלג</button></div>
+</div>
+
+<dialog id="helpDialog">
+  <h2>עזרה</h2>
+  <p><b>כל תו נושא הברה.</b> גוררים אותו לשינוי הצליל או המקום, מושכים את הקצה כדי להאריך, ולוחצים עליו כדי לתקן את המילה.</p>
+  <ul>
+    <li>לחיצה על מקום ריק = תו חדש · לחיצה ימנית = מחיקה (במצב מתקדם: תפריט פעולות)</li>
+    <li>בתיבת ההברה: <kbd>רווח</kbd>/<kbd>Tab</kbd>/<kbd>Enter</kbd> = לתו הבא, עם <kbd>Shift</kbd> = לקודם, <kbd>-</kbd> = המשך הברה, <kbd>Esc</kbd> = ביטול</li>
+    <li>מחיקה: כפתור "למחוק", <kbd>Ctrl+Delete</kbd>, <kbd>Delete</kbd> בתיבה ריקה, או <kbd>Esc</kbd> ואז <kbd>Delete</kbd></li>
+    <li><kbd>Ctrl+Z</kbd> לבטל · <kbd>Ctrl+Y</kbd> לשחזר · <kbd>רווח</kbd> = ניגון ועצירה · <kbd>F</kbd> = מסך מלא לעריכה · לחיצה על הסרגל = מאיפה לנגן</li>
+    <li>ניקוד מהמקלדת: <kbd>Alt</kbd> + ‏1–0, Q W R A X Z</li>
+    <li>השירה פועלת דרך השרת המקומי: להריץ <kbd>start.bat</kbd></li>
+  </ul>
+  <div class="row"><button type="button" id="helpTour">להציג את ההדרכה</button><button type="button" id="helpClose" class="primary">לסגור</button></div>
+</dialog>
+
+<script src="static/js/core.js"></script>
+<script src="static/js/registry.js"></script>
+<script src="static/js/project.js"></script>
+<script src="static/js/api.js"></script>
+<script src="static/js/lyrics.js"></script>
+<script src="static/js/view.js"></script>
+<script src="static/js/grid.js"></script>
+<script src="static/js/lane.js"></script>
+<script src="static/js/audio.js"></script>
+<script src="static/js/files.js"></script>
+<script src="static/js/record.js"></script>
+<script src="static/js/versions.js"></script>
+<script src="static/js/sing.js"></script>
+<script src="static/js/letters.js"></script>
+<script src="static/js/card.js"></script>
+<script src="static/js/lego.js"></script>
+<script src="static/js/main.js"></script>
+<!-- מודולי הרחבה: נרשמים לפני ההפעלה (ההפעלה ב-DOMContentLoaded) -->
+<script src="static/js/edit.js"></script>
+<script src="static/js/transport.js"></script>
+<script src="static/js/input.js"></script>
+<script src="static/js/voices.js"></script>
+<script src="static/js/export.js"></script>
+<script src="static/js/pron.js"></script>
+<script src="static/js/shell.js"></script>
+<script src="static/nakdan.js"></script>
+</body>
+</html>

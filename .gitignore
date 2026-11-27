@@ -1,0 +1,12 @@
+models/
+out/
+cache/
+library/
+downloads/
+work/
+user_dictionary.json
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.vercel
