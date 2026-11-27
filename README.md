@@ -29,9 +29,20 @@ python server.py --open
 ## בנק הקול TIGER
 
 קבצי המודל אינם חלק מהמאגר, ובלעדיהם אי אפשר ליצור שירה (שאר העורך עובד).
+הבנק הוא קול גברי באנגלית בשם TIGER (גרסה v106), שנוצר על ידי tigermeat/neutrogic
+עבור מנוע DiffSinger. התוכנה משתמשת בו כדי לשיר את ההברות העבריות באמצעות
+מיפוי פונמות — לכן ייתכן מבטא.
 
-1. מורידים את בנק הקול TIGER DiffSinger (גרסה v106) מהאתר של היוצר: <https://tigermeat.xyz/#tiger-ds>
-2. פורסים כך שזה יהיה המבנה בתוך תיקיית הפרויקט:
+### הורדה
+
+1. נכנסים ל**[דף הבנק באתר TIGER](https://tigermeat.xyz/cast/tiger/index.html)**.
+2. לוחצים על כפתור **Download** שמוביל ל-[עמוד ההורדה ב-UTAUFrance](https://utaufrance.com/telechargement-du-pack-diffsinger-ufr/?group=TGM).
+   נרשמים (חינם) ומורידים את `TIGER_DS_v106_PACK`.
+3. גרסאות ישנות יותר זמינות ב-[תיקיית Google Drive](https://drive.google.com/drive/folders/1vj1VcHNrrXdIeJFGC_p0I2vVierOpwjV) של היוצר.
+
+### התקנה
+
+פורסים את תוכן הקובץ לתיקיית `models` בתוך הפרויקט, כך שיתקבל המבנה הזה:
 
 ```
 models/tiger/TIGER_DS_v106_PACK/Voice Library/TIGER_DS_v106/
@@ -46,9 +57,17 @@ models/tiger/TIGER_DS_v106_PACK/Voice Library/TIGER_DS_v106/
 
 ### רישיון בנק הקול
 
-בנק הקול שייך ליוצריו ("tigermeat" / "neutrogic") ומופץ בתנאים שלהם. **שימוש מסחרי אסור** בלי רכישת
-רישיון מבעל הזכויות, ויש איסורים נוספים על שימוש פוגעני או מטעה. התנאים המלאים נמצאים בקובץ
-`extra/LICENSE.md` שבתוך בנק הקול. קראו אותם לפני שמשתמשים בשירה שנוצרה.
+בנק הקול שייך ליוצריו (tigermeat / neutrogic) ומופץ בתנאי השימוש שלהם
+([TGM Terms of Use v3.0](https://tigermeat.xyz/assets/TGM-Character-and-Software-TOS.pdf)).
+עיקרי התנאים:
+
+- **שימוש מסחרי אסור** ללא רכישת רישיון מסחרי מבעל הזכויות.
+- אסור להפיץ מחדש את קבצי הבנק עצמם.
+- אסור לייצר תוכן פוגעני, מטעה או לא חוקי.
+- יש לתת קרדיט ליוצר בכל פרסום.
+- ליצירת קשר ולבקשת רישיון מסחרי: contact@tigermeat.xyz
+
+קראו את התנאים המלאים לפני שמשתמשים בשירה שנוצרה.
 
 ## תוספות לא חובה
 
